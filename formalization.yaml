@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Minimal Shannon entropy of log-concave laws on the integers"
+  description: >-
+    Among log-concave laws on the integers with a given variance V, exactly the geometric laws, up to
+    translation and reflection, minimize the Shannon entropy H. Consequently e^2 is the greatest constant c
+    such that exp(2H) >= 1 + cV for all these laws, which answers a question of Aravinda.
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [math.PR, cs.IT]
+  msc2020: [60E15, 94A17]
+
+sources:
+  - title: >-
+      Entropy-variance inequalities for discrete log-concave random variables via degree of freedom
+    authors:
+      - "Heshan Aravinda"
+    id: "arXiv:2212.09115"
+    type: paper
+    location: "https://arxiv.org/abs/2212.09115"
+    relationship: independently-proves
+    note: >-
+      After Theorem 1.4 the paper asks for the optimal constant c in the inequality N(X) >= 1 + c Var(X),
+      where N(X) = exp(2H(X)). The theorem DiscreteEntropy.isGreatest_constant answers this: c = e^2. The
+      answer and its proof are not in the paper, and no theorem of the paper is formalized.
+    author_endorsement: not-contacted
+
+status:
+  scope: >-
+    The minimum of the Shannon entropy at fixed variance, the characterization of equality, the best
+    constant, and the convergence of the sums defining the mean, the variance and the entropy are proved.
+    Laws with finite and with infinite support are covered.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Astra 6.3"]
+      framework: "Astra"
+      tool_setup: "AI-generated theorems and informal proof"
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Reorganization of the proof; Lean definitions, statements, and proofs; literature check;
+        preparation of the Challenge, Solution, and metadata files
+  notes: >-
+    The theorems, the proofs, the Lean code, and this documentation were produced primarily by AI systems
+    at the request of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    A random variable is represented by its probability mass function on the integers. The entropy is
+    measured in nats. The mean, the variance and the entropy are infinite sums with the Lean convention that
+    a divergent sum is 0; IsLogConcavePMF.finite_moments shows that they converge.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system compared the formal definitions with those in the paper. No human expert has reviewed
+    the work, and it has not been peer reviewed.
+
+alignment:
+  namespace: DiscreteEntropy
+  statements:
+    - source: "Answer to the question after Theorem 1.4 of arXiv:2212.09115, best constant"
+      lean: DiscreteEntropy.isGreatest_constant
+      module: Solution
+      status: proved
+    - source: "Strict inequality with the best constant for positive variance"
+      lean: DiscreteEntropy.one_add_lt_exp_entropy
+      module: Solution
+      status: proved
+    - source: "Minimum of the Shannon entropy at fixed variance"
+      lean: DiscreteEntropy.minEntropy_le_entropy
+      module: Solution
+      status: proved
+    - source: "Equality exactly for geometric laws up to translation and reflection"
+      lean: DiscreteEntropy.entropy_eq_iff
+      module: Solution
+      status: proved
+    - source: "Convergence of the sums defining mean, variance and entropy"
+      lean: DiscreteEntropy.IsLogConcavePMF.finite_moments
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DiscreteEntropy.isGreatest_constant",
+    "DiscreteEntropy.one_add_lt_exp_entropy",
+    "DiscreteEntropy.minEntropy_le_entropy",
+    "DiscreteEntropy.entropy_eq_iff",
+    "DiscreteEntropy.IsLogConcavePMF.finite_moments"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
